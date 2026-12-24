@@ -1,0 +1,70 @@
+<!-- shown while a game starts: the list's page, dimmed, the controller shortcuts, and the game's cover -->
+<theme>
+   <formatVersion>7</formatVersion>
+   <include>./theme.xml</include>
+   <view name="splash">
+      <image name="background-default" extra="true">
+         <path>./_inc/pages/_silver.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/_silver.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/_silver.png</path>
+         <origin>0 0</origin><pos>0 0</pos><size>1 1</size><zIndex>0</zIndex>
+      </image>
+      <image name="bladesPage" extra="true">
+         <path>./_inc/pages/list/{system:theme}-bare.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/list/{system:theme}-bare.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/list/{system:theme}-bare.png</path>
+         <origin>0 0</origin><pos>0.0666667 0</pos><size>0.896875 1</size><zIndex>1</zIndex>
+      </image>
+      <image name="bladesLeftBg" extra="true">
+         <path>./_inc/pages/list/{system:theme}-left.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/list/{system:theme}-left.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/list/{system:theme}-left.png</path>
+         <origin>0 0</origin><pos>0 0</pos><size>0.15 1</size><zIndex>2</zIndex>
+      </image>
+      <image name="bladesTab" extra="true">
+         <path>./_inc/pages/list/{system:theme}-tab.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/list/{system:theme}-tab.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/list/{system:theme}-tab.png</path>
+         <origin>0 0</origin><pos>0.0666667 0</pos><size>0.0833333 1</size><zIndex>3</zIndex>
+      </image>
+      <image name="bladesEdge" extra="true">
+         <path>./_inc/pages/list/{system:theme}-edge.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/list/{system:theme}-edge.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/list/{system:theme}-edge.png</path>
+         <origin>0 0</origin><pos>0.8979167 0</pos><size>0.1020833 1</size><zIndex>3.5</zIndex>
+      </image>
+      <image name="bladesLeftTop" extra="true">
+         <path>./_inc/pages/list/{system:theme}-lefttop.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/list/{system:theme}-lefttop.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/list/{system:theme}-lefttop.png</path>
+         <origin>0 0</origin><pos>0 0</pos><size>0.15 1</size><zIndex>3.6</zIndex>
+      </image>
+      <image name="bladesDim" extra="true">
+         <path>./_inc/guide/fade.png</path>
+         <origin>0 0</origin><pos>0 0</pos><size>1 1</size><zIndex>4</zIndex>
+      </image>
+      <image name="background"><visible>false</visible></image>
+      <image name="launchhelp" extra="true">
+         <path>./_inc/launch/controller-hotkeys.png</path>
+         <origin>0 0</origin><pos>0 0</pos><size>1 1</size><linearSmooth>true</linearSmooth><zIndex>6</zIndex>
+      </image>
+      <image name="cover" extra="true">
+         <path>{game:thumbnail}</path>
+         <default>./_inc/launch/nocover.png</default>
+         <origin>0.5 0.5</origin><pos>0.8229 0.4769</pos><maxSize>0.2448 0.6759</maxSize>
+         <linearSmooth>true</linearSmooth><zIndex>7</zIndex>
+      </image>
+      <text name="loading" extra="true">
+         <text>Loading... </text>
+         <origin>0 0</origin><pos>-0.02 0.945</pos><size>1 0.05</size>
+         <color>FFFFFF</color><fontPath>./_inc/fonts/ui.ttf</fontPath><fontSize>0.028</fontSize>
+         <alignment>right</alignment><zIndex>99</zIndex>
+      </text>
+      <text name="label">
+         <pos>0 0.035</pos>
+         <color>FFFFFF</color><fontPath>./_inc/fonts/ui.ttf</fontPath><fontSize>0.045</fontSize>
+         <alignment>center</alignment>
+         <glowColor>00000035</glowColor><glowSize>1</glowSize><glowOffset>3 2</glowOffset>
+      </text>
+   </view>
+</theme>

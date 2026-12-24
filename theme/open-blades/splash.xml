@@ -1,0 +1,22 @@
+<theme>
+   <formatVersion>7</formatVersion>
+   <view name="splash">
+      <image name="background">
+         <path>./_inc/pictures/startup.png</path>
+         <origin>0.5 0.5</origin><pos>0.5 0.48</pos><maxSize>0.4375 0.47</maxSize>
+         <linearSmooth>true</linearSmooth>
+      </image>
+      <image name="progressbar">
+         <origin>0 0</origin><pos>0.4 0.86</pos><size>0.2 0.005</size>
+         <color>262626</color><roundCorners>0</roundCorners>
+      </image>
+      <image name="progressbar:active">
+         <color>3D92E6</color><colorEnd>1F5FA8</colorEnd><gradientType>horizontal</gradientType>
+      </image>
+      <text name="label">
+         <pos>0 0.875</pos><size>1 0.03</size>
+         <fontPath>./_inc/fonts/ui.ttf</fontPath><fontSize>0.02</fontSize>
+         <color>5A5A5A</color><alignment>center</alignment>
+      </text>
+   </view>
+</theme>

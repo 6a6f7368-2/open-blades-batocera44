@@ -1,0 +1,125 @@
+<!-- Open Blades, a theme for Batocera 44. Free to share: see LICENSE. The pages it shows (_inc/pages*) are drawn on the
+     box by render/blades.py. -->
+<theme defaultView="detailed" defaultTransition="instant">
+   <formatVersion>7</formatVersion>
+
+   <view name="system">
+      <!-- one page-sized picture per system: it slides in from the side you moved toward -->
+      <carousel name="systemcarousel">
+         <type>horizontal</type>
+         <pos>0.0541667 0</pos>
+         <size>0.9458333 1</size>
+         <logoSize>0.9458333 1</logoSize>
+         <logoScale>1</logoScale>
+         <maxLogoCount>1</maxLogoCount>
+         <minLogoOpacity>1</minLogoOpacity>
+         <color>00000000</color>
+         <transitionSpeed>280</transitionSpeed>
+         <zIndex>5</zIndex>
+      </carousel>
+      <image name="logo">
+         <path>${themePath}/_inc/pages/${system.theme}-p.png</path>
+         <path ifSubset="bladestheme:default,ripple:swirl">${themePath}/_inc/pages/${system.theme}-pt.png</path>
+         <path ifSubset="bladestheme:carbon">${themePath}/_inc/pages-carbon/${system.theme}-p.png</path>
+         <path ifSubset="bladestheme:carbon,ripple:swirl">${themePath}/_inc/pages-carbon/${system.theme}-pt.png</path>
+         <path ifSubset="bladestheme:glass">${themePath}/_inc/pages-glass/${system.theme}-p.png</path>
+         <path ifSubset="bladestheme:glass,ripple:swirl">${themePath}/_inc/pages-glass/${system.theme}-pt.png</path>
+         <!-- a blade arrives silver and takes on its color -->
+         <storyboard event="activate">
+            <animation property="saturation" from="0.2" to="1" duration="135"/>
+            <sound path="${themePath}/_inc/pages/snd/${system.theme}.wav"/>
+         </storyboard>
+      </image>
+      <!-- the backdrop, then the blades to the left and right, above the sliding pages -->
+      <image name="image" extra="true">
+         <origin>0 0</origin><pos>0 0</pos><size>1 1</size>
+         <path>./_inc/pages/_silver.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/_silver.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/_silver.png</path>
+         <zIndex>3</zIndex>
+      </image>
+      <image name="bladesLeft" extra="true">
+         <origin>0 0</origin><pos>0 0</pos><size>0.1166667 1</size>
+         <path>./_inc/pages/${system.theme}-l.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/${system.theme}-l.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/${system.theme}-l.png</path>
+         <zIndex>7</zIndex>
+      </image>
+      <image name="bladesRight" extra="true">
+         <origin>0 0</origin><pos>0.8708333 0</pos><size>0.1291667 1</size>
+         <path>./_inc/pages/${system.theme}-r.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/${system.theme}-r.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/${system.theme}-r.png</path>
+         <zIndex>6</zIndex>
+      </image>
+      <!-- the text of a page fades in once its blade has landed, the logo a moment later. The last step says the end again:
+           after one slow frame EmulationStation 44 can stop on an earlier step -->
+      <image name="bladesContent" extra="true">
+         <origin>0 0</origin><pos>0.114583 0.061111</pos><size>0.777083 0.870370</size>
+         <path>./_inc/pages/${system.theme}-c.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/${system.theme}-c.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/${system.theme}-c.png</path>
+         <zIndex>5.6</zIndex>
+         <storyboard>
+            <animation property="opacity" from="0" to="0" duration="1"/>
+            <animation property="opacity" from="0" to="1" begin="208" duration="90"/>
+            <animation property="opacity" from="1" to="1" begin="600" duration="1"/>
+         </storyboard>
+      </image>
+      <image name="bladesLogo" extra="true">
+         <origin>0 0</origin><pos>0.5 0.1111111</pos><size>0.375 0.2518519</size>
+         <path>./_inc/pages/${system.theme}-lg.png</path>
+         <path ifSubset="bladestheme:carbon">./_inc/pages-carbon/${system.theme}-lg.png</path>
+         <path ifSubset="bladestheme:glass">./_inc/pages-glass/${system.theme}-lg.png</path>
+         <zIndex>5.605</zIndex>
+         <storyboard>
+            <animation property="opacity" from="0" to="0" duration="1"/>
+            <animation property="opacity" from="0" to="1" begin="325" duration="83"/>
+            <animation property="opacity" from="1" to="1" begin="600" duration="1"/>
+         </storyboard>
+      </image>
+      <!-- the number of games is part of the page -->
+      <text name="systemInfo"><visible>false</visible></text>
+   </view>
+   <include>./_inc/ripple/system.xml</include>
+
+   <view name="detailed">
+      <!-- the places and colors come from each system's own list layout, _inc/pages*/list -->
+      <image name="background" extra="true"><origin>0 0</origin><pos>0 0</pos><size>1 1</size></image>
+      <rating name="md_rating">
+         <filledPath>./_inc/pictures/star.png</filledPath>
+         <unfilledPath>./_inc/pictures/star-empty.png</unfilledPath>
+      </rating>
+   </view>
+
+   <!-- the pages show their own button hints, and there is no clock -->
+   <view name="menu,system,detailed,gamecarousel">
+      <helpsystem name="help"><pos>0 2</pos></helpsystem>
+   </view>
+   <view name="screen">
+      <text name="clock"><color>00000000</color></text>
+      <controllerActivity name="controllerActivity"><visible>false</visible></controllerActivity>
+   </view>
+
+   <subset name="bladestheme" displayName="Blades theme">
+      <include name="default" displayName="Default">./_inc/style-default.xml</include>
+      <include name="carbon" displayName="Carbon">./_inc/style-carbon.xml</include>
+      <include name="glass" displayName="Glass">./_inc/style-glass.xml</include>
+   </subset>
+   <subset name="guidecolour" displayName="Menu color">
+      <include name="match" displayName="Match Blades theme">./_inc/guide/guide-match.xml</include>
+      <include name="silver" displayName="Silver">./_inc/guide/guide-silver.xml</include>
+      <include name="gold" displayName="Gold">./_inc/guide/guide-gold.xml</include>
+      <include name="charcoal" displayName="Charcoal">./_inc/guide/guide-charcoal.xml</include>
+   </subset>
+   <subset name="ripple" displayName="Moving background">
+      <include name="swirl" displayName="Swirl">./_inc/option.xml</include>
+      <include name="continuous" displayName="Rings">./_inc/option.xml</include>
+      <include name="change" displayName="One ring when a page opens">./_inc/option.xml</include>
+      <include name="off" displayName="Off">./_inc/option.xml</include>
+   </subset>
+   <subset name="gamecover" displayName="Game cover">
+      <include name="video" displayName="On the video">./_inc/option.xml</include>
+      <include name="off" displayName="Off">./_inc/option.xml</include>
+   </subset>
+</theme>

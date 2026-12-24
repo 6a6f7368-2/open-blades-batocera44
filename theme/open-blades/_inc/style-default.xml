@@ -1,0 +1,5 @@
+<theme>
+   <formatVersion>7</formatVersion>
+   <include>./pages/list/${system.theme}.xml</include>
+   <include>./pages/bg/${system.theme}.xml</include>
+</theme>

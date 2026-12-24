@@ -1,0 +1,5 @@
+<theme>
+   <formatVersion>7</formatVersion>
+   <include>./pages-glass/list/${system.theme}.xml</include>
+   <include>./pages-glass/bg/${system.theme}.xml</include>
+</theme>

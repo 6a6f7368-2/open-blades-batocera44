@@ -1,0 +1,5 @@
+<theme>
+   <formatVersion>7</formatVersion>
+   <include>./pages-carbon/list/${system.theme}.xml</include>
+   <include>./pages-carbon/bg/${system.theme}.xml</include>
+</theme>
